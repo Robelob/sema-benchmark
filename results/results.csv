@@ -1,0 +1,16 @@
+engine,slug,test_set,utterances,wer,cer,rtf,ran_on,date,licence,link,hypotheses
+Brana 0.6.0 (Sema engine),brana-0.6.0,leyu-test2,169,19.2,6.4,0.311,"laptop-class CPU, int8, 4 threads",2026-10-16,free download; weights CC-BY-SA-4.0,https://github.com/Robelob/amharic-asr-benchmark#brana,
+Brana 0.6.0 (Sema engine),brana-0.6.0,fleurs-120,120,12.8,3.9,0.211,"laptop-class CPU, int8, 4 threads",2026-10-16,free download; weights CC-BY-SA-4.0,https://github.com/Robelob/amharic-asr-benchmark#brana,results/hypotheses/brana-0.6.0.fleurs-120.jsonl
+Addis AI Scribe Standard (paid API),addis-scribe-standard,leyu-test2,169,21.3,8.3,0.314,network API,2026-10-15,paid,https://addisai.com,
+Addis AI Scribe Standard (paid API),addis-scribe-standard,fleurs-120,120,15.9,5.1,0.403,network API,2026-10-14,paid,https://addisai.com,
+Addis AI Scribe Turbo (paid API),addis-scribe-turbo,fleurs-120,120,15.1,4.7,0.196,network API,2026-10-14,paid,https://addisai.com,
+Ethio-ASR Amharic,ethio-asr,leyu-test2,169,29.0,10.0,0.017,"GPU, fp32, greedy",2026-10-15,CC-BY-4.0 as labelled,https://huggingface.co/badrex/Ethio-ASR-amharic,
+Ethio-ASR Amharic,ethio-asr,fleurs-120,120,16.2,5.4,0.011,"GPU, fp32, greedy",2026-10-14,CC-BY-4.0 as labelled,https://huggingface.co/badrex/Ethio-ASR-amharic,results/hypotheses/ethio-asr.fleurs-120.jsonl
+Meta Omnilingual ASR 1B CTC v2,omnilingual-1b-ctc-v2,leyu-test2,169,35.6,11.0,0.295,"CPU, int8 (sherpa-onnx), greedy",2026-10-14,see model card,https://github.com/facebookresearch/omnilingual-asr,
+Meta Omnilingual ASR 1B CTC v2,omnilingual-1b-ctc-v2,fleurs-120,120,55.4,9.6,0.124,"CPU, int8 (sherpa-onnx), greedy",2026-10-14,see model card,https://github.com/facebookresearch/omnilingual-asr,results/hypotheses/omnilingual-1b-ctc-v2.fleurs-120.jsonl
+"w2v-bert 2.0, Amharic 100 h (GABA)",kyagaba-w2v-bert-100h,leyu-test2,169,43.2,14.2,0.023,"GPU, fp32, greedy",2026-10-15,see model card,https://huggingface.co/GABA/w2v-bert-2.0-am-amharic-dataset-100hr-v3,
+"w2v-bert 2.0, Amharic 100 h (GABA)",kyagaba-w2v-bert-100h,fleurs-120,120,26.5,7.6,0.014,"GPU, fp32, greedy",2026-10-14,see model card,https://huggingface.co/GABA/w2v-bert-2.0-am-amharic-dataset-100hr-v3,results/hypotheses/kyagaba-w2v-bert-100h.fleurs-120.jsonl
+"Meta MMS-1b-all, Amharic adapter",mms-1b-all-amh,leyu-test2,169,48.0,16.7,0.023,"GPU, fp32, greedy",2026-10-15,CC-BY-NC-4.0,https://huggingface.co/facebook/mms-1b-all,
+"Meta MMS-1b-all, Amharic adapter",mms-1b-all-amh,fleurs-120,120,21.9,6.2,0.016,"GPU, fp32, greedy",2026-10-14,CC-BY-NC-4.0,https://huggingface.co/facebook/mms-1b-all,results/hypotheses/mms-1b-all-amh.fleurs-120.jsonl
+wav2vec2 XLSR-53 Amharic (agkphysics),xlsr-53-amharic,leyu-test2,169,110.6,27.2,0.019,"GPU, fp32, greedy",2026-10-15,see model card,https://huggingface.co/agkphysics/wav2vec2-large-xlsr-53-amharic,
+wav2vec2 XLSR-53 Amharic (agkphysics),xlsr-53-amharic,fleurs-120,120,90.9,15.7,0.012,"GPU, fp32, greedy",2026-10-14,see model card,https://huggingface.co/agkphysics/wav2vec2-large-xlsr-53-amharic,results/hypotheses/xlsr-53-amharic.fleurs-120.jsonl
