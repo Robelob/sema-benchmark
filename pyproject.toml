@@ -9,7 +9,7 @@ description = "Amharic speech recognition, measured: a normalizer, a WER/CER sco
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
-authors = [{ name = "Robel Mukebede" }]
+authors = [{ name = "Robel Muhammed Kebede" }]
 keywords = ["amharic", "ethiopic", "speech recognition", "asr", "benchmark", "wer", "cer"]
 dependencies = []
 

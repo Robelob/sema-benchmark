@@ -18,7 +18,7 @@ whole phrase, so a single wrong letter costs a whole word in WER.
 
 | Engine | Leyu conversation (169) | FLEURS read (120) | Cost |
 |---|---|---|---|
-| **Brana 0.6.0** (Sema engine, int8, CPU) | **19.2% / 6.4%** | **12.8% / 3.9%** | free, offline |
+| **[Brana 0.6.1](https://semaspeech.com/brana)** (Sema engine, int8, CPU) | **18.9% / 6.3%** | **12.4% / 3.8%** | free, offline |
 | Addis AI Scribe Standard | 21.3% / 8.3% | 15.9% / 5.1% | paid API |
 | Addis AI Scribe Turbo | not run | 15.1% / 4.7% | paid API |
 | [Ethio-ASR Amharic](https://huggingface.co/badrex/Ethio-ASR-amharic) | 29.0% / 10.0% | 16.2% / 5.4% | free |
@@ -36,6 +36,13 @@ Notes on reading it:
 - **Open models were run greedy, as published.** Brana adds the Sema
   decoder and language model on top of its own fine-tuned weights. That is
   the comparison a user faces: what each engine gives you as it is.
+- **Brana has heard Leyu's kind of audio before.** Its engine was fine-tuned
+  on Leyu's other speakers and scripts, so 8 kHz phone recordings are
+  familiar to it in a way they may not be to the others. None of the
+  speakers or scripts in this test set were in its training. FLEURS, where
+  it has no such advantage, is the fairer comparison of the two columns.
+- **Brana 0.6.0**, the release before, scored 19.2% / 6.4% and
+  12.8% / 3.9%. Both are in the CSV.
 - **Turbo was not run on the conversation set** because its backend was down.
   On an earlier Leyu split with the same speakers it scored 21.0% / 8.2%.
 - **Whisper large-v3** cannot write Amharic script. Forced to Amharic it
@@ -51,7 +58,7 @@ The FLEURS transcripts behind each open model's and Brana's row are in
 
 ```bash
 amharic-bench fetch fleurs-120
-amharic-bench score data/fleurs-120/manifest.jsonl results/hypotheses/brana-0.6.0.fleurs-120.jsonl
+amharic-bench score data/fleurs-120/manifest.jsonl results/hypotheses/brana-0.6.1.fleurs-120.jsonl
 ```
 
 The conversation transcripts will be published once the licence question in
@@ -85,6 +92,9 @@ amharic-bench score data/fleurs-120/manifest.jsonl my-model.jsonl --csv per-clip
 A clip with no transcript counts as empty: every word in it is an error.
 Transcripts can also be CSV with `id` and `hypothesis` columns, or TSV
 (`id<TAB>text`).
+
+To put your model in the table, send its transcripts:
+[CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
 Audio is written as published: FLEURS at 16 kHz, Leyu at 8 kHz, WAXAL at
 48 kHz MP3. **Resample to your model's rate, usually 16 kHz mono, before
@@ -169,8 +179,8 @@ amharic-bench normalize "ሠላም ነው። ሃያ አምስት ብር"
 Brana is a free Amharic voice notebook for Windows that runs offline. It is
 built on the Sema engine: our fine-tuned acoustic model, decoder,
 character language model and calibrated per-word confidence. The engine
-marks words it is unsure of instead of guessing fluently. The installer is
-not yet public.
+marks words it is unsure of instead of guessing fluently. Download it free
+at [semaspeech.com/brana](https://semaspeech.com/brana).
 
 ## Credits
 
@@ -180,10 +190,14 @@ The test sets come from Google's [FLEURS](https://huggingface.co/datasets/google
 speech is by Digital Umuganda (CC-BY-SA-4.0). The engines are credited and
 linked in the table above.
 
+The conversation set would not exist without Leyu's recordings: hundreds of
+hours of people from five regions answering everyday questions, published
+openly on Hugging Face. Thank you.
+
 ## Licence
 
 The code is [Apache-2.0](LICENSE). The test-set lists point at other
 people's data, which stays under its own licences, listed above. Published
 transcripts in `results/hypotheses/` are model outputs on FLEURS.
 
-Built by Robel Mukebede.
+Built by Robel Muhammed Kebede, for [Sema](https://semaspeech.com).
