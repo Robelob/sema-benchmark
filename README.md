@@ -1,4 +1,4 @@
-# Amharic speech recognition, measured
+# Sema benchmark: Amharic speech recognition, measured
 
 A benchmark for Amharic speech-to-text that includes **conversational**
 speech, not only read sentences. It has a normalizer that scores Amharic
@@ -57,8 +57,8 @@ The FLEURS transcripts behind each open model's and Brana's row are in
 [results/hypotheses/](results/hypotheses), so the numbers can be checked:
 
 ```bash
-amharic-bench fetch fleurs-120
-amharic-bench score data/fleurs-120/manifest.jsonl results/hypotheses/brana-0.6.1.fleurs-120.jsonl
+sema-bench fetch fleurs-120
+sema-bench score data/fleurs-120/manifest.jsonl results/hypotheses/brana-0.6.1.fleurs-120.jsonl
 ```
 
 The conversation transcripts will be published once the licence question in
@@ -70,8 +70,8 @@ republished.
 You can do this in about ten minutes on FLEURS.
 
 ```bash
-pip install "amharic-asr-benchmark[fetch] @ git+https://github.com/Robelob/amharic-asr-benchmark"
-amharic-bench fetch fleurs-120          # 370 MB, writes data/fleurs-120/
+pip install "sema-benchmark[fetch] @ git+https://github.com/Robelob/sema-benchmark"
+sema-bench fetch fleurs-120          # 370 MB, writes data/fleurs-120/
 ```
 
 `data/fleurs-120/manifest.jsonl` has one line per clip:
@@ -85,8 +85,8 @@ each clip and write one line per transcript:
 Then score it:
 
 ```bash
-amharic-bench score data/fleurs-120/manifest.jsonl my-model.jsonl
-amharic-bench score data/fleurs-120/manifest.jsonl my-model.jsonl --csv per-clip.csv
+sema-bench score data/fleurs-120/manifest.jsonl my-model.jsonl
+sema-bench score data/fleurs-120/manifest.jsonl my-model.jsonl --csv per-clip.csv
 ```
 
 A clip with no transcript counts as empty: every word in it is an error.
@@ -107,7 +107,7 @@ The scorer has no dependencies. Fetching needs `huggingface_hub` and
 ## Test sets
 
 The repo stores no audio and no transcripts. For each clip it stores the
-dataset, a pinned commit, the parquet file and the row. `amharic-bench fetch`
+dataset, a pinned commit, the parquet file and the row. `sema-bench fetch`
 reads only the parts of each file it needs. It checks every transcript
 against a SHA-256 recorded when the benchmark was run, so a test set either
 comes out exactly as scored or the command stops.
@@ -143,11 +143,11 @@ The WAXAL set is read speech and has no engine in the table yet.
 ## How text is normalized
 
 Scoring raw Amharic text measures spelling conventions, not recognition.
-Every number here goes through [`amharic_bench/normalize.py`](amharic_bench/normalize.py),
+Every number here goes through [`sema_bench/normalize.py`](sema_bench/normalize.py),
 and every rule can be switched off to measure what it is worth:
 
 ```python
-from amharic_bench import wer, cer
+from sema_bench import wer, cer
 wer("ሠላም ነው።", "ሰላም ነው")                     # 0.0
 wer("ሠላም ነው።", "ሰላም ነው", homophones=False)   # 0.5: what that rule is worth
 ```
@@ -171,7 +171,7 @@ Corpus WER and CER are total edits over total reference length. They are
 never an average of per-utterance rates, which over-weights short clips.
 
 ```bash
-amharic-bench normalize "ሠላም ነው። ሃያ አምስት ብር"
+sema-bench normalize "ሠላም ነው። ሃያ አምስት ብር"
 ```
 
 ## Brana

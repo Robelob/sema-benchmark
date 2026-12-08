@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "amharic-asr-benchmark"
+name = "sema-benchmark"
 version = "0.1.0"
 description = "Amharic speech recognition, measured: a normalizer, a WER/CER scorer, and reproducible test sets including conversational Amharic."
 readme = "README.md"
@@ -18,13 +18,13 @@ fetch = ["huggingface_hub>=0.23", "pyarrow>=14"]
 test = ["pytest>=7"]
 
 [project.scripts]
-amharic-bench = "amharic_bench.__main__:main"
+sema-bench = "sema_bench.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["amharic_bench*"]
+include = ["sema_bench*"]
 
 [tool.setuptools.package-data]
-amharic_bench = ["testsets/*.jsonl"]
+sema_bench = ["testsets/*.jsonl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

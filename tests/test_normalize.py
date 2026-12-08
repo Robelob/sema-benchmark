@@ -5,7 +5,7 @@ If one of these changes, every benchmark number ever recorded changes with it.
 
 import pytest
 
-from amharic_bench.normalize import (
+from sema_bench.normalize import (
     characters,
     ethiopic_numeral_value,
     normalize,

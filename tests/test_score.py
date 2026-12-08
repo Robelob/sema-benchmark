@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from amharic_bench.score import main, read_hypotheses, score_files
+from sema_bench.score import main, read_hypotheses, score_files
 
 
 @pytest.fixture

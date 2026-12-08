@@ -7,10 +7,10 @@ scorer, and the number that goes in the table is that score.
 ## 1. Run your model
 
 ```bash
-pip install "amharic-asr-benchmark[fetch] @ git+https://github.com/Robelob/amharic-asr-benchmark"
-amharic-bench fetch fleurs-120          # read speech, 370 MB
-amharic-bench fetch leyu-test2          # conversation, about 8 GB
-amharic-bench fetch waxal-test-500      # read speech, 520 MB
+pip install "sema-benchmark[fetch] @ git+https://github.com/Robelob/sema-benchmark"
+sema-bench fetch fleurs-120          # read speech, 370 MB
+sema-bench fetch leyu-test2          # conversation, about 8 GB
+sema-bench fetch waxal-test-500      # read speech, 520 MB
 ```
 
 FLEURS alone is enough to get into the table. The conversation set is where
@@ -26,7 +26,7 @@ inference. Write one line per clip:
 Check that it scores:
 
 ```bash
-amharic-bench score data/fleurs-120/manifest.jsonl my-model.fleurs-120.jsonl
+sema-bench score data/fleurs-120/manifest.jsonl my-model.fleurs-120.jsonl
 ```
 
 ## 2. Send it
@@ -61,7 +61,7 @@ not the service's output.
   transcript.
 - Don't train or tune on the test sets. If you trained on Leyu, leave out
   every clip by a speaker listed in
-  [leyu-test2.jsonl](amharic_bench/testsets/leyu-test2.jsonl), and every clip
+  [leyu-test2.jsonl](sema_bench/testsets/leyu-test2.jsonl), and every clip
   whose transcript is the same as one in the test set: Leyu's speakers read
   shared scripts, so holding out speakers alone is not enough. Say in the
   pull request what your model was trained on.

@@ -1,6 +1,6 @@
 """Rebuild a test set from its public source on Hugging Face.
 
-    amharic-bench fetch leyu-test2 --out data
+    sema-bench fetch leyu-test2 --out data
 
 This repo holds no audio and no transcripts, only where each clip lives: the
 dataset, the exact revision, the parquet file and the row. `fetch` downloads
@@ -13,7 +13,7 @@ Only the row groups that hold test clips are read, not whole datasets. Audio
 is written in its published format and sample rate (Leyu 8 kHz, FLEURS
 16 kHz, WAXAL 48 kHz MP3); resample to what your model expects.
 
-Needs the `fetch` extra: pip install "amharic-asr-benchmark[fetch]".
+Needs the `fetch` extra: pip install "sema-benchmark[fetch]".
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ TEST_SETS = {
 
 
 def entries(name: str) -> list[dict]:
-    text = resources.files("amharic_bench").joinpath("testsets", f"{name}.jsonl").read_text("utf-8")
+    text = resources.files("sema_bench").joinpath("testsets", f"{name}.jsonl").read_text("utf-8")
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
@@ -134,7 +134,7 @@ def fetch(name: str, out: Path, mirrors: dict[str, Path] | None = None) -> Path:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    parser = argparse.ArgumentParser(prog="amharic-bench fetch", description=__doc__,
+    parser = argparse.ArgumentParser(prog="sema-bench fetch", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("test_set", choices=[*TEST_SETS, "all"])
     parser.add_argument("--out", type=Path, default=Path("data"))

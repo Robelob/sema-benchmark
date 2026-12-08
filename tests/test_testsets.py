@@ -1,6 +1,6 @@
 """The test-set lists and the results table are well formed.
 
-Rebuilding a test set needs the network (`amharic-bench fetch`); these
+Rebuilding a test set needs the network (`sema-bench fetch`); these
 checks do not. They catch a broken list before anyone downloads gigabytes
 to find out.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from amharic_bench.fetch import TEST_SETS, entries
+from sema_bench.fetch import TEST_SETS, entries
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZES = {"fleurs-120": 120, "leyu-test2": 169, "waxal-test-500": 500}

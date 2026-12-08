@@ -1,8 +1,8 @@
 """Score a model's transcripts against a test set.
 
-    amharic-bench score data/leyu-test2/manifest.jsonl my-model.jsonl
+    sema-bench score data/leyu-test2/manifest.jsonl my-model.jsonl
 
-The references are a manifest written by `amharic-bench fetch`: JSONL, one
+The references are a manifest written by `sema-bench fetch`: JSONL, one
 utterance per line, with at least "id" and "text". The transcripts can be:
 
   * JSONL, one per line: {"id": "...", "text": "..."}
@@ -93,7 +93,7 @@ def per_utterance(references: Path, hypotheses: Path, out: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    parser = argparse.ArgumentParser(prog="amharic-bench score", description=__doc__,
+    parser = argparse.ArgumentParser(prog="sema-bench score", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("references", type=Path, help="a test set's manifest.jsonl")
     parser.add_argument("hypotheses", type=Path, help="your model's transcripts")

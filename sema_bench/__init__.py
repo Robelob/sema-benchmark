@@ -1,4 +1,4 @@
-"""Amharic speech recognition, measured.
+"""Sema benchmark: Amharic speech recognition, measured.
 
 The normalizer and scorer behind the benchmark, plus the commands that
 rebuild its test sets and score a model's transcripts against them.

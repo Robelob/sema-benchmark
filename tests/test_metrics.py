@@ -3,7 +3,7 @@ scoring before normalizing, and averaging per-utterance rates."""
 
 import pytest
 
-from amharic_bench.metrics import (
+from sema_bench.metrics import (
     calibration_table,
     cer,
     char_errors,

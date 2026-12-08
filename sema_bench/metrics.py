@@ -5,7 +5,7 @@ carries subject, object, tense, aspect and negation, so a single wrong morpheme
 destroys a whole word in WER terms while CER shows the model was nearly right.
 WER alone will make you pick the wrong model.
 
-All scoring goes through :mod:`amharic_bench.normalize`. There is no path in this
+All scoring goes through :mod:`sema_bench.normalize`. There is no path in this
 module that compares raw strings.
 """
 

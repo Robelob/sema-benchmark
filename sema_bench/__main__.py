@@ -1,8 +1,8 @@
-"""amharic-bench: rebuild the test sets and score transcripts against them.
+"""sema-bench: rebuild the test sets and score transcripts against them.
 
-    amharic-bench fetch leyu-test2 --out data
-    amharic-bench score data/leyu-test2/manifest.jsonl my-model.jsonl
-    amharic-bench normalize "ሠላም ነው።"
+    sema-bench fetch leyu-test2 --out data
+    sema-bench score data/leyu-test2/manifest.jsonl my-model.jsonl
+    sema-bench normalize "ሠላም ነው።"
 """
 
 from __future__ import annotations
