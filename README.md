@@ -12,6 +12,9 @@ on conversation as on read speech, and the order of the engines changes
 between the two. A benchmark that leaves conversation out can pick the wrong
 model.
 
+The write-up, with what surprised us and how the scoring works:
+[Benchmarking Amharic speech recognition on real conversation](https://semaspeech.com/benchmark/conversation).
+
 ## Results
 
 WER is the share of words wrong and CER the share of characters wrong. Lower
