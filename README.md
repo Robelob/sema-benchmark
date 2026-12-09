@@ -6,9 +6,11 @@ fairly, a WER/CER scorer, and three public test sets that anyone can rebuild
 exactly. Every number below was run on the same audio and scored by the same
 code in this repo.
 
-Published Amharic results are almost all on read speech. A real person
-talking makes about twice as many errors for every engine we have tested. A
-benchmark that leaves conversation out will pick the wrong model.
+Published Amharic results are almost all on read speech. Of the seven
+engines we ran on both, five make 1.6 to 1.9 times as many character errors
+on conversation as on read speech, and the order of the engines changes
+between the two. A benchmark that leaves conversation out can pick the wrong
+model.
 
 ## Results
 
@@ -39,8 +41,12 @@ Notes on reading it:
 - **Brana has heard Leyu's kind of audio before.** Its engine was fine-tuned
   on Leyu's other speakers and scripts, so 8 kHz phone recordings are
   familiar to it in a way they may not be to the others. None of the
-  speakers or scripts in this test set were in its training. FLEURS, where
-  it has no such advantage, is the fairer comparison of the two columns.
+  speakers or scripts in this test set were in its training.
+- **FLEURS is not a blind test for Brana either.** These 120 clips were
+  watched while Brana was developed: a change was kept only if FLEURS did
+  not get worse. Its language model also includes FLEURS's training
+  transcripts, though none from the test split. The open models were run as
+  published, with no such tuning from us.
 - **Brana 0.6.0**, the release before, scored 19.2% / 6.4% and
   12.8% / 3.9%. Both are in the CSV.
 - **Turbo was not run on the conversation set** because its backend was down.
